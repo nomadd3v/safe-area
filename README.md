@@ -11,7 +11,8 @@ The picture is a simulated notch (the library's manual override set to 44 px top
 ## Install
 
 ```
-npm i @nomadd3v/safe-area            # or "file:../safe-area" / a GitHub ref while unpublished
+npm i github:nomadd3v/safe-area       # not on the npm registry; the prepare script builds dist/ on install
+# or a local checkout: npm i file:../safe-area
 ```
 Needs `viewport-fit=cover` in your viewport meta, otherwise browsers never expose insets:
 `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`
@@ -49,7 +50,7 @@ Automatic detection takes the first strategy that reads a non-zero side; the man
 | 2 | `injected` | `--safe-area-inset-*` that a shell wrote on `:root` before/after us (Capacitor 8 SystemBars). Remembered; our own writes are not mistaken for it. |
 | 3 | `native` | The Android bridge (`./capacitor`): WindowInsets system bars + display cutout in CSS px, measured relative to the WebView, queried on start, resize, rotation and visibility. |
 | 4 | `heuristic` | Only when 1-3 all read 0, and only in a native shell or installed PWA whose content is full-screen (`screen - inner < 24`): Android 32 top / 24 bottom; iPhone Dynamic Island 59/34, notch 47/34, SE 20/0. Never in a plain browser tab. |
-| top | `override` | Player-chosen `{top?, bottom?, left?, right?}` in `localStorage[storageKey]`. Per side, beats everything. |
+| top | `override` | User-chosen `{top?, bottom?, left?, right?}` in `localStorage[storageKey]`. Per side, beats everything. |
 
 All values are rounded and clamped: top 0-80, bottom 0-60, left/right 0-60. Re-runs on `resize`, `orientationchange`, `visualViewport` resize, `visibilitychange`, and when a shell writes the vars.
 
@@ -76,7 +77,7 @@ Options: `storageKey` (default `"safe-area"`), `properties` (custom CSS var name
 
 ## Add to an existing app (checklist)
 
-1. `npm i @nomadd3v/safe-area`.
+1. `npm i github:nomadd3v/safe-area` (the import name stays `@nomadd3v/safe-area`).
 2. Confirm `viewport-fit=cover` in `index.html`.
 3. `install({ storageKey: "<app>:safe-area" })` at the top of your entry file.
 4. Add the `--sa-*` CSS wrapper above to `:root`.
@@ -89,4 +90,4 @@ Options: `storageKey` (default `"safe-area"`), `properties` (custom CSS var name
 
 ## Dev
 
-`npm test` (vitest, jsdom), `npm run build` (tsc to `dist/`, which is not committed; the `prepare` script builds it on `file:` and git-ref installs). CI runs typecheck, build and tests on Node 20 and 22..
+`npm test` (vitest, jsdom), `npm run build` (tsc to `dist/`, which is not committed; the `prepare` script builds it on `file:` and git-ref installs). CI runs typecheck, build and tests on Node 20 and 22.
