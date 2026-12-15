@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- Demo: the same app screen twice inside a mock phone with a notch. Left ignores the safe area, right uses
+     the library's CSS variables. The notch is simulated with the library's manual override (no real device needed). -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  body { margin: 0; background: #e8ebf0; font: 14px system-ui, sans-serif; display: flex; gap: 48px; justify-content: center; padding: 32px; }
+  figure { margin: 0; text-align: center; }
+  figcaption { margin-top: 12px; font-weight: 600; }
+  .phone { position: relative; width: 260px; height: 520px; border: 10px solid #111; border-radius: 36px; background: #fff; overflow: hidden; }
+  .notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 120px; height: 44px; background: #111; border-radius: 0 0 22px 22px; z-index: 3; }
+  .home { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); width: 90px; height: 5px; border-radius: 3px; background: #111; z-index: 3; }
+  .bar { position: absolute; inset: 0 0 auto 0; background: #2563eb; color: #fff; padding: 8px 16px; display: flex; justify-content: space-between; font-weight: 600; }
+  .tabs { position: absolute; inset: auto 0 0 0; background: #f1f5f9; display: flex; justify-content: space-around; padding: 10px 8px; border-top: 1px solid #cbd5e1; }
+  .fixed .bar { padding-top: 8px; }
+  .fixed .tabs { padding-bottom: 10px; }
+  .safe .bar { padding-top: calc(var(--safe-area-inset-top, 0px) + 8px); }
+  .safe .tabs { padding-bottom: calc(var(--safe-area-inset-bottom, 0px) + 10px); }
+</style>
+<figure><div class="phone fixed"><div class="notch"></div><div class="home"></div>
+  <div class="bar"><span>Menu</span><span>12:41</span></div>
+  <div class="tabs"><span>Home</span><span>Orders</span><span>Me</span></div></div>
+  <figcaption>Before: fixed padding, the notch covers the bar</figcaption></figure>
+<figure><div class="phone safe"><div class="notch"></div><div class="home"></div>
+  <div class="bar"><span>Menu</span><span>12:41</span></div>
+  <div class="tabs"><span>Home</span><span>Orders</span><span>Me</span></div></div>
+  <figcaption>After: padding from the safe-area variables</figcaption></figure>
+<script type="module">
+  import { createSafeArea } from "../dist/index.js";
+  // Simulated notch phone: 44px top, 12px bottom, applied through the manual override.
+  const sa = createSafeArea({ storageKey: "demo" });
+  sa.setOverride({ top: 44, bottom: 12 });
+  sa.start();
+</script>

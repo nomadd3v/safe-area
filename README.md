@@ -1,6 +1,12 @@
 # @nomadd3v/safe-area
 
+[![CI](https://github.com/nomadd3v/safe-area/actions/workflows/ci.yml/badge.svg)](https://github.com/nomadd3v/safe-area/actions/workflows/ci.yml)
+
 Stop the notch, punch-hole, status bar and gesture bar from covering crucial UI. Several independent detection strategies, one resolved answer with a `source` tag, a manual override, zero runtime dependencies. ESM + types, built with `tsc` only.
+
+![Before and after: a mock phone with a notch, fixed padding on the left, safe-area padding on the right](demo/before-after.png)
+
+The picture is a simulated notch (the library's manual override set to 44 px top, 12 px bottom) so it needs no device; the page is [`demo/index.html`](demo/index.html) (run `npm run build`, then serve the repo folder statically and open it).
 
 ## Install
 
@@ -83,4 +89,4 @@ Options: `storageKey` (default `"safe-area"`), `properties` (custom CSS var name
 
 ## Dev
 
-`npm test` (vitest, jsdom), `npm run build` (tsc to `dist/`, which is committed so `file:` and git-ref installs work without a build step).
+`npm test` (vitest, jsdom), `npm run build` (tsc to `dist/`, which is not committed; the `prepare` script builds it on `file:` and git-ref installs). CI runs typecheck, build and tests on Node 20 and 22..
